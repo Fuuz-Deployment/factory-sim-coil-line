@@ -23,7 +23,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { startSim, presetStore, apiSecurity, accessCheck } from '@plant-sim/sim-core';
+import { startSim, presetStore, apiSecurity, accessCheck } from '@fuuz-sims/sdk';
 import { PlantBridge } from './bridge.mjs';
 import { startServer } from './server/index.mjs';
 import { controlRoutes, createApi } from './engine/api.mjs';

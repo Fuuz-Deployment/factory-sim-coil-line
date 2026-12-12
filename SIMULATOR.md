@@ -19,7 +19,7 @@ breaks, failure modes on P-F curves, sensor faults, PLC command and fact mailbox
 | Presets | `steel-processing-S` (default, 245 tags), `steel-processing-M` (366), `steel-processing-L` (385) |
 
 ```
-docker compose -p plant-sims -f apps/coil-line/docker-compose.yml up -d --build   # from sims/
+docker compose up -d --build            # from source, on the plant-floor network
 npm test -w @plant-sim/coil-line                                                  # from sims/
 node apps/coil-line/src/main.mjs                                                  # native: UI :8080, OPC UA :4850, control :4851
 ```

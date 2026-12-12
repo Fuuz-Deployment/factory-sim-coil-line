@@ -1,5 +1,4 @@
-# Coil processing lines (plant-sim). Runs alone:  docker compose -p plant-sims -f apps/coil-line/docker-compose.yml up -d --build   (from sims/)
-# or with every app:                              docker compose up -d --build                                                   (from sims/, root compose)
+# Coil processing lines (plant-sim). Runs alone:  docker compose up -d --build   (from source, for development; the installer uses install/docker-compose.yml)
 #
 # On the plant-floor network the server is opc.tcp://plant-sim:4850/UA/PlantSim (alias plant-sim; also
 # opc.tcp://coil-line:4850/UA/PlantSim, 172.30.0.131:4850): the endpoint the Fuuz gateway device
@@ -9,11 +8,11 @@
 
 services:
   coil-line:
-    build: { context: ../.., dockerfile: apps/coil-line/Dockerfile }
-    image: plant-sim/coil-line:0.1.0
+    build: .
+    image: plant-sim-coil-line:dev
     hostname: coil-line
     environment:
-      SIM_ALLOWED_ORIGINS: ${SIM_ALLOWED_ORIGINS:-}   # core/API.md § Access
+      SIM_ALLOWED_ORIGINS: ${SIM_ALLOWED_ORIGINS:-}   # @fuuz-sims/sdk core/API.md § Access
       SIM_API_TOKEN: ${SIM_API_TOKEN:-}
       DEVICE_NAME: ${COIL_LINE_DEVICE_NAME:-}
       DEFAULT_PLANT: ${COIL_LINE_PLANT:-steel-processing}
