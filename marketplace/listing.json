@@ -30,7 +30,16 @@
         "body": "Factory Sim Coil Line Package adds the devices, data flows and Coil Line Dashboard, already pointed at this simulator."
       }
     ],
-    "screenshots": []
+    "screenshots": [
+      {
+        "file": "images/photo-1.jpg",
+        "caption": "Reference photo: steel coils, the material a steel service center processes. Photo: Morteza Mohammadi on Unsplash."
+      },
+      {
+        "file": "images/photo-2.jpg",
+        "caption": "Reference photo: a roll-forming machine shaping strip steel. Photo: Divaris Shirichena on Unsplash."
+      }
+    ]
   },
   "pricing": {
     "model": "free",
