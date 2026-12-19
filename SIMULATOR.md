@@ -10,18 +10,21 @@ breaks, failure modes on P-F curves, sensor faults, PLC command and fact mailbox
 
 | | |
 |---|---|
-| Endpoint (plant-floor network) | `opc.tcp://plant-sim:4850/UA/PlantSim` (network alias; also `coil-line`, 172.30.0.131) |
 | Endpoint (from the PC) | `opc.tcp://localhost:4850/UA/PlantSim` |
+| Endpoint (Fuuz gateway, in Docker) | `opc.tcp://host.docker.internal:4850/UA/PlantSim`; the server also answers as `plant-sim` and `coil-line` when a client resolves those names to it |
 | Config UI + core API | http://localhost:7131 |
 | plant-sim control API | http://localhost:4851 (and `/api/plant-sim/*` on the UI port) |
 | Security | None, anonymous |
 | Namespace | ns=1 = `urn:plant-sim`; every node is `ns=1;s=<path from the enterprise>` |
 | Presets | `steel-processing-S` (default, 245 tags), `steel-processing-M` (366), `steel-processing-L` (385) |
 
+The fuuz-sim app starts it with the environment in [install/sim.json](install/sim.json). Run from source
+(Node.js 22 or later):
+
 ```
-docker compose up -d --build            # from source, on the plant-floor network
-npm test -w @plant-sim/coil-line                                                  # from sims/
-node apps/coil-line/src/main.mjs                                                  # native: UI :8080, OPC UA :4850, control :4851
+npm ci
+UI_PORT=7131 npm start            # node src/main.mjs: UI :7131 (default 8080), OPC UA :4850, control :4851
+npm test
 ```
 
 ## The plant
@@ -104,7 +107,7 @@ SSE `GET /stream` (port 4851 only). Shapes: `contracts/control-api.md` in the re
 | `PROTOCOL_PORT` (`OPCUA_PORT`) | 4850 | OPC UA port |
 | `OPCUA_PATH` | /UA/PlantSim | endpoint path |
 | `OPCUA_ALT_HOSTS` | (coil-line, plant-sim, localhost, 127.0.0.1, host.docker.internal, hostname) | extra names in the endpoints / certificate |
-| `OPCUA_ADVERTISED_ENDPOINTS` | | extra endpoint URLs (Docker port mapping) |
+| `OPCUA_ADVERTISED_ENDPOINTS` | | extra endpoint URLs (e.g. behind a port forward) |
 | `CONTROL_PORT` | 4851 | plant-sim control API; `0` / `off` = not served |
 | `DEFAULT_PLANT`, `DEFAULT_SIZE` | steel-processing, S | plant on first boot (a shipped preset when there is one) |
 | `SEED`, `TIME_FACTOR` | 20261004, 1 | first boot (core device seed and time factor) |

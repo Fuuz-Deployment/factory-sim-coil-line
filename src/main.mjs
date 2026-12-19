@@ -8,7 +8,7 @@
  *   PROTOCOL_PORT     OPC UA port (OPCUA_PORT is accepted too)       (default 4850)
  *   OPCUA_PATH        endpoint resource path                         (default /UA/PlantSim)
  *   OPCUA_ALT_HOSTS   extra host names / IPs clients may use, comma list (added to the defaults)
- *   OPCUA_ADVERTISED_ENDPOINTS  extra endpoint URLs to advertise (Docker port mapping), comma list
+ *   OPCUA_ADVERTISED_ENDPOINTS  extra endpoint URLs to advertise (e.g. behind a port forward), comma list
  *   ADVERTISE_HOST / ADVERTISE_PORT  the endpoint shown on the Device page (default localhost:4850)
  *   PKI_DIR           certificate store                              (default <dir of STATE_FILE>/pki)
  *   CONTROL_PORT      plant-sim control API (console, collector, harness); 0 or off = not served
