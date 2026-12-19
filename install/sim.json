@@ -12,5 +12,23 @@
   "needs": [],
   "bundles": [
     "discrete"
-  ]
+  ],
+  "env": {
+    "DEFAULT_PLANT": "steel-processing",
+    "DEFAULT_SIZE": "S",
+    "SEED": "20261004",
+    "TIME_FACTOR": "1",
+    "PROTOCOL_PORT": "4850",
+    "CONTROL_PORT": "4851",
+    "ADVERTISE_HOST": "localhost",
+    "ADVERTISE_PORT": "4850"
+  },
+  "fuuz": {
+    "package": "Plant Sim Coil Line",
+    "packageVersion": "1.0.1",
+    "dashboardRoute": "/simsCoilLine/plantSimCoilLineDashboard",
+    "devices": [
+      "simsCoilLine"
+    ]
+  }
 }
