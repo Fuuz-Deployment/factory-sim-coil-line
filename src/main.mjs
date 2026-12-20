@@ -5,14 +5,14 @@
  * address space plant-sim served (src/server).
  *
  * Environment (plus the core's: PRESET, STATE_FILE, UI_PORT, DEVICE_NAME, SEED, TIME_FACTOR):
- *   PROTOCOL_PORT     OPC UA port (OPCUA_PORT is accepted too)       (default 4850)
+ *   PROTOCOL_PORT     OPC UA port (OPCUA_PORT is accepted too)       (default 4862)
  *   OPCUA_PATH        endpoint resource path                         (default /UA/PlantSim)
  *   OPCUA_ALT_HOSTS   extra host names / IPs clients may use, comma list (added to the defaults)
  *   OPCUA_ADVERTISED_ENDPOINTS  extra endpoint URLs to advertise (e.g. behind a port forward), comma list
- *   ADVERTISE_HOST / ADVERTISE_PORT  the endpoint shown on the Device page (default localhost:4850)
+ *   ADVERTISE_HOST / ADVERTISE_PORT  the endpoint shown on the Device page (default localhost:4862)
  *   PKI_DIR           certificate store                              (default <dir of STATE_FILE>/pki)
  *   CONTROL_PORT      plant-sim control API (console, collector, harness); 0 or off = not served
- *                     (default 4851). The same routes are always on the UI port under /api/plant-sim/.
+ *                     (default 4863). The same routes are always on the UI port under /api/plant-sim/.
  *   DEFAULT_PLANT, DEFAULT_SIZE  plant type and size on first boot  (default steel-processing, S)
  *   PLANT_ROOT        profiles/, profiles/_archetypes/, hierarchy/bindings/   (default <app>/plant)
  *   PLANT_STATE_FILE  engine resume state (sim time, fact / event seqs, modes)  (default <dir of STATE_FILE>/plant.json)
@@ -45,13 +45,13 @@ export const meta = {
     { key: 'applicationUri', label: 'Application URI (namespace 1)', type: 'text', mono: true, hint: 'urn:plant-sim: the collector and the Fuuz gateway expect it' }
   ],
   endpoints: () => {
-    const port = process.env.ADVERTISE_PORT || process.env.PROTOCOL_PORT || process.env.OPCUA_PORT || 4850;
+    const port = process.env.ADVERTISE_PORT || process.env.PROTOCOL_PORT || process.env.OPCUA_PORT || 4862;
     const out = [{ label: 'OPC UA', url: `opc.tcp://${process.env.ADVERTISE_HOST || 'localhost'}:${port}${process.env.OPCUA_PATH || '/UA/PlantSim'}` }];
     const cp = controlPort(process.env);
     if (cp) { out.push({ label: 'plant-sim control API', url: `http://${process.env.ADVERTISE_HOST || 'localhost'}:${process.env.ADVERTISE_CONTROL_PORT || cp}/health` }); }
     return out;
   },
-  notes: 'plant-sim on the shared core. The plant (settings.plant: type, size, seed) runs in the plant-sim engine: machines, line coupling, failures, PLC command / fact mailboxes, roofing HMI. Every published OPC UA node is a tag here (ns=1;s=<address.path>); tag and device faults, run / stop and the time factor apply to the whole plant. Machine-level control (failure modes, sensor faults, modes, commands, roofing actions, plant swap, backfill) is the plant-sim control API: /api/plant-sim/* on this port and the same paths on port 4851. Security None + anonymous.'
+  notes: 'plant-sim on the shared core. The plant (settings.plant: type, size, seed) runs in the plant-sim engine: machines, line coupling, failures, PLC command / fact mailboxes, roofing HMI. Every published OPC UA node is a tag here (ns=1;s=<address.path>); tag and device faults, run / stop and the time factor apply to the whole plant. Machine-level control (failure modes, sensor faults, modes, commands, roofing actions, plant swap, backfill) is the plant-sim control API: /api/plant-sim/* on this port and the same paths on port 4863. Security None + anonymous.'
 };
 
 const PATH_RE = /^[^/\s][^/]*(\/[^/]+)*$/;
@@ -80,7 +80,7 @@ export function makeValidateSettings(plantRoot) {
 }
 
 export function controlPort(env) {
-  const v = String(env.CONTROL_PORT ?? '4851').trim().toLowerCase();
+  const v = String(env.CONTROL_PORT ?? '4863').trim().toLowerCase();
   return v === '' || v === '0' || v === 'off' || v === 'false' ? 0 : +v;
 }
 
@@ -125,7 +125,7 @@ export async function main(overrides = {}) {
 
   await bridge.start();
 
-  const port = overrides.protocolPort ?? +(env.PROTOCOL_PORT || env.OPCUA_PORT || 4850);
+  const port = overrides.protocolPort ?? +(env.PROTOCOL_PORT || env.OPCUA_PORT || 4862);
   const altHosts = [...new Set(['coil-line', 'plant-sim', 'localhost', '127.0.0.1', 'host.docker.internal', os.hostname(), ...String(env.OPCUA_ALT_HOSTS || '').split(',').map(x => x.trim()).filter(Boolean)])];
   const server = await startServer(sim, bridge, {
     port, resourcePath: env.OPCUA_PATH || '/UA/PlantSim', altHosts, version: pkg.version,
@@ -134,7 +134,7 @@ export async function main(overrides = {}) {
   });
   log(`[coil-line] OPC UA ${server.endpointUrl}`);
 
-  /* the plant-sim control API on its own port (console nginx, collector, analytics harness use :4851) */
+  /* the plant-sim control API on its own port (console nginx, collector, analytics harness use :4863) */
   let control = null;
   /* overrides.controlPort: a port (0 = any free one) or null (off); else CONTROL_PORT */
   const cport = overrides.controlPort !== undefined ? overrides.controlPort : (controlPort(env) || null);

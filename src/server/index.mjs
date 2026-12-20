@@ -1,7 +1,7 @@
 /*
  * The OPC UA server of the coil line (plant-sim's server on the shared core).
  *
- *   endpoint   opc.tcp://<host>:4850/UA/PlantSim   (PROTOCOL_PORT, OPCUA_PATH), as plant-sim
+ *   endpoint   opc.tcp://<host>:4862/UA/PlantSim   (PROTOCOL_PORT, OPCUA_PATH), as plant-sim
  *   advertised OPCUA_ADVERTISED_ENDPOINTS adds endpoint URLs for clients behind a port forward
  *   security   None + anonymous (what the Fuuz gateway uses)
  *   ns=1       urn:plant-sim, the server's applicationUri (device.identity.applicationUri)
@@ -39,7 +39,7 @@ export const NAMESPACE_URI = 'urn:plant-sim';
 const QUIET = new Set(['PublishRequest', 'RepublishRequest']);
 
 export class PlantSimServer {
-  constructor(sim, bridge, { port = 4850, host, resourcePath = '/UA/PlantSim', pkiDir, altHosts = [], advertised = [], version = '1.0.0' } = {}) {
+  constructor(sim, bridge, { port = 4862, host, resourcePath = '/UA/PlantSim', pkiDir, altHosts = [], advertised = [], version = '1.0.0' } = {}) {
     this.sim = sim;
     this.bridge = bridge;
     this.port = port;
